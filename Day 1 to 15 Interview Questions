@@ -1,0 +1,197 @@
+Interview Answers in Simple Words, with Examples (Day 1 to 15)
+
+How to use this: read the Say line out loud as your answer, then add the Example. Each one takes about 20 seconds.
+
+Words used in this file
+Rep: a sales representative, the salesperson who deals with customers.
+Deal: a possible sale. In Salesforce it is called an Opportunity.
+Pipeline: all the open deals and the stage each one is at.
+Sunrise Industrial Supplies: the made-up company in our examples, with reps, a manager and a finance person.
+DAY 1: Basics
+
+1. What is Salesforce? Say: "Salesforce is an online system where a company keeps all its customer information, sales and support in one place. Developers can also build their own apps on it." Example: A sales team stops using Excel and keeps every customer, deal and follow-up in Salesforce.
+
+2. What is CRM? Say: "CRM means Customer Relationship Management. It is a system to remember every customer and what we did with them." Example: Before I call a customer, I can see their past calls, deals and contacts.
+
+3. What is SaaS, PaaS and IaaS? Say: "SaaS is ready-made software you use in the browser. PaaS is a platform where you build your own apps. IaaS is raw computers and storage." Example: Sales Cloud is SaaS. Building the Follow-Up app on Salesforce is PaaS. AWS servers are IaaS.
+
+4. What are object, record and field? Say: "An object is a table, a record is a row, and a field is a column." Example: Account is the object, "Tata Test Ltd" is a record, and Industry is a field.
+
+5. Standard vs custom object? Say: "Standard objects come with Salesforce. Custom objects are made by us, and their names end in __c." Example: Account is standard. Follow-Up (Follow_Up__c) is custom.
+
+6. Label vs API name? Say: "The label is what users see. The API name is what code and formulas use." Example: The label is "Follow-Up Date", the API name is Follow_Up_Date__c.
+
+7. What is a Lightning app? Say: "A group of tabs for one job, so each team sees only what it needs." Example: My Sales CRM app has Leads, Accounts, Contacts, Opportunities and Follow-Ups.
+
+8. What is Setup? Say: "Setup is the admin area where we configure everything." Example: I go to Setup, then Object Manager, to add a field.
+
+9. What is a Developer Edition org? Say: "A free practice org for learning and building. It is not for real customer data." Example: All my project work is in my Developer org.
+
+DAY 2: Navigation
+
+10. App Launcher? Say: "It is the grid icon where you switch between apps and find items." Example: A rep switches from Sales to Sales CRM through the App Launcher.
+
+11. Tab? Say: "A shortcut to an object's records." Example: Click the Accounts tab to see all accounts.
+
+12. List view? Say: "A saved filtered list of records." Example: A "Technology Accounts" list view shows only accounts whose Industry is Technology.
+
+13. Record page? Say: "The page for one record, showing its details and related records." Example: The Tata Test Ltd page shows its contacts, deals and activity.
+
+14. How do you change a page without code? Say: "I use Edit Page, which opens the Lightning App Builder, and drag components." Example: I moved the Contacts list to the main part of the Account page.
+
+DAY 3: Core objects
+
+15. Lead, Account, Contact, Opportunity? Say: "A lead is a possible customer. An account is a company. A contact is a person at that company. An opportunity is a possible deal." Example: Neha Joshi is a lead. Bright Textiles is the account. Neha becomes the contact. "Bright Textiles - Proposal" is the opportunity.
+
+16. What happens when you convert a lead? Say: "It creates an account, a contact and, if we choose, an opportunity. The lead then leaves the lead list." Example: I converted Neha's lead and found Bright Textiles, Neha and the deal.
+
+17. Why keep leads separate from accounts? Say: "So unqualified enquiries do not fill up the customer list." Example: A website form creates a lead. Only after a real conversation do we make an account.
+
+18. What is a stage and probability? Say: "Stage shows how far a deal has gone. Probability is the chance of winning at that stage." Example: Prospecting is 10%. A later stage like Proposal has a higher chance.
+
+19. Closed Won vs Closed Lost? Say: "Closed Won means the customer bought. Closed Lost means they said no. Both end the deal." Example: Won counts as revenue. Lost leaves the open pipeline.
+
+DAY 4: Fields
+
+20. Common field types? Say: "Text, long text, picklist, number, currency, date, checkbox, formula and lookup." Example: Deal Priority is a picklist, Notes is long text, Completed is a checkbox.
+
+21. Why a picklist and not text? Say: "A picklist keeps answers consistent, so reports can group them." Example: With text you get High, high and HIGH. With a picklist you only get High.
+
+22. A new field exists but users cannot see it. Why? Say: "It is not on the page layout, or field security hides it." Example: Weighted Amount did not show until I added it to the Opportunity layout.
+
+23. Why not create lots of custom fields? Say: "Each one adds clutter and upkeep. I add a field only if the business will use it." Example: I added Customer Tier because the manager wanted to rank customers.
+
+DAY 5: Relationships
+
+24. Lookup vs Master-Detail? Say: "A lookup is a loose, optional link. Master-detail is a strong link where the parent is required and deleting it deletes the children." Example: Follow-Up to Contact is a lookup. Follow-Up to Opportunity is master-detail.
+
+25. What happens when you delete the parent in master-detail? Say: "The children are deleted too." Example: I deleted a test deal and its follow-up disappeared.
+
+26. What is a roll-up summary? Say: "A field on the parent that counts or adds up its children. It needs master-detail." Example: Total Follow-Ups on each Opportunity.
+
+27. Why did saving a follow-up with no deal give an error? Say: "In master-detail the parent is required, so a child cannot exist alone." Example: "Complete this field" appeared on Opportunity, and that is the correct behaviour.
+
+28. Can you change a master-detail parent later? Say: "Only if 'Allow reparenting' is turned on for the field." Example: I enabled it so I could move a follow-up to another deal.
+
+29. Why did my new master-detail field cause problems? Say: "The object already had records with no parent. Plan for old data first." Example: My old Call Rahul Sharma record had no deal, so it would not save until I deleted and recreated it.
+
+DAY 6: Pages
+
+30. Page layout? Say: "It decides which fields, buttons and related lists appear." Example: I put Follow-Ups on the Opportunity layout.
+
+31. Lightning record page? Say: "It decides how the page looks and where things sit." Example: I moved Contacts to the main part of the page.
+
+32. Compact layout? Say: "The few key fields shown at the top of a record." Example: Follow-Up shows Name, Date and Status at the top.
+
+33. Related list? Say: "A list of child records on the parent's page." Example: Follow-Ups listed on the deal page.
+
+DAY 7: My project
+
+34. Tell me about your project. Say: "I built a Sales CRM in Salesforce. Enquiries come in as leads and convert into accounts, contacts and deals. Every deal has follow-ups, validation rules keep data clean, and formula fields show the real value of each deal." Example: Create a lead, convert it, add a follow-up, and see it on the deal.
+
+35. Why is Follow-Up a custom object? Say: "No standard object stores planned customer actions with their own date, type and status, and one deal has many." Example: One deal, three follow-ups: a call, an email and a meeting.
+
+DAY 8: Data
+
+36. Import Wizard vs Data Loader? Say: "The wizard is a simple browser tool for small imports. Data Loader is a desktop tool for large loads and also deletes and exports." Example: I imported 5 accounts with the wizard. For 2 million records I would use Data Loader.
+
+37. What is upsert? Say: "Update the record if it exists, otherwise insert it." Example: Reloading a customer list: existing customers are updated, new ones are added.
+
+38. What is an External ID? Say: "A unique field used to match records coming from another system." Example: A customer number from the old system.
+
+39. Matching rule vs duplicate rule? Say: "A matching rule says what counts as the same record. A duplicate rule says what to do when it finds one." Example: Match on Account Name. If matched, show a warning and allow the save.
+
+40. Block vs allow with alert? Say: "Block stops the save. Allow with alert warns but lets the user continue." Example: I chose allow with alert, because two real companies can share a name.
+
+41. Do duplicate rules clean old duplicates? Say: "No, only new or edited records. Old ones must be merged or deleted." Example: The duplicate Rohan Verma from my import had to be deleted by hand.
+
+42. What do you check before a big import? Say: "I clean the file, check picklist values, map fields, test a few rows and keep a backup." Example: Lead Source must be one of the allowed values, or the row fails.
+
+DAY 9: Validation rules
+
+43. What is a validation rule? Say: "A rule that blocks a save when the data is wrong." Example: A deal cannot be Closed Won without an amount.
+
+44. Does the formula describe good or bad data? Say: "Bad data. If the formula is true, the error shows." Example: AND(ISPICKVAL(StageName,"Closed Won"), ISBLANK(Amount)).
+
+45. Validation rule vs required field? Say: "A required field is always required. A validation rule can be conditional and works for imports and code too." Example: Amount is optional until the deal is Closed Won.
+
+46. ISNEW and ISCHANGED? Say: "ISNEW is true only when creating. ISCHANGED is true when a field was edited." Example: A follow-up date cannot be in the past, but only when creating the follow-up.
+
+47. A new rule blocks old records. What do you do? Say: "Fix the old data, or write the rule so it only applies to new records." Example: Old contacts had no phone, so I added one to each.
+
+48. How do you test a rule? Say: "One bad record that must be blocked, one good record that must save, and edge cases." Example: Amount blank (blocked), 0 (blocked), 1000 (saves).
+
+DAY 10: Formula fields
+
+49. What is a formula field? Say: "A field that calculates its value from other fields, automatically." Example: Weighted Amount = Amount times Probability.
+
+50. Can users edit it? Say: "No, it is read-only. They change the source fields." Example: Change the Stage and Weighted Amount updates.
+
+51. IF vs CASE? Say: "IF tests a condition. CASE matches one value against many options." Example: IF gives Deal Size from the amount. CASE turns Deal Priority into an action.
+
+52. Why TEXT and ISPICKVAL? Say: "Picklists cannot be compared with an equals sign, so ISPICKVAL checks the value and TEXT turns it into text." Example: ISPICKVAL(Status__c,"Planned").
+
+53. How do you work out days between dates? Say: "Subtract one date from another." Example: Follow_Up_Date__c - TODAY() gives days left.
+
+54. Formula vs roll-up summary? Say: "A formula uses one record. A roll-up summarises its children." Example: Is Overdue is a formula. Total Follow-Ups is a roll-up.
+
+DAY 11 and 12: Security
+
+55. Profile? Say: "The basic set of permissions for a user. Each user has exactly one." Example: Reps have the Standard User profile.
+
+56. Permission set? Say: "Extra permissions on top of the profile. A user can have many, and it can only add access." Example: Sales Rep Access gives Follow-Up access to selected reps.
+
+57. Profile vs permission set? Say: "The profile is the base, the permission set is the add-on." Example: Priya has only the profile. Rohan has the profile plus Sales Rep Access.
+
+58. Role? Say: "It decides whose records you can see, through the hierarchy." Example: The manager's role is above the reps, so the manager sees their deals.
+
+59. Org-wide default? Say: "The starting level of record access. Other tools open it up from there." Example: Opportunity is Private, so a rep sees only their own deals.
+
+60. How do you open up access beyond the default? Say: "Role hierarchy, sharing rules, and manual sharing." Example: A sharing rule gives support read access to Gold-tier accounts.
+
+61. Field-level security? Say: "It controls who can see or edit one field." Example: Discount is hidden from reps and shown to finance.
+
+62. Object access vs record access? Say: "Object access is whether you can use the object. Record access is which records you can see. You need both." Example: A rep can read Opportunities but sees only their own.
+
+63. A user cannot see something. What do you check? Say: "Permissions, then field security, then app, tab and layout, then record sharing." Example: Test Rep had no Follow-Ups tab, so I checked the permission set first.
+
+64. Least privilege? Say: "Give people only the access they need." Example: Reps can create and edit follow-ups but not delete them.
+
+65. Can you delete a user? Say: "No. You deactivate them so history is kept." Example: When a rep leaves, I reassign their deals and then deactivate.
+
+66. How do you test security? Say: "I log in as a test user, not as admin, and try the real tasks." Example: Logged in as Test Rep before and after assigning the permission set.
+
+DAY 13 to 15: Flow and reports (study these, then build them)
+
+67. What is a Flow? Say: "Salesforce's tool for automating work with clicks, not code." Example: When a deal reaches Proposal, a flow creates a follow-up.
+
+68. Types of flow? Say: "Screen flows show a form. Record-triggered flows run when a record is saved. Scheduled flows run at set times. Autolaunched flows are called by other automation." Example: A screen flow to log a call, and a record-triggered flow for the follow-up.
+
+69. What is a screen flow? Say: "A guided form that asks questions and then does something with the answers." Example: The rep fills in type, date and notes, and a Follow-Up is created.
+
+70. What is a record-triggered flow? Say: "A flow that starts by itself when a record is created or changed." Example: Stage changes to Proposal, and a follow-up is created for 3 days later.
+
+71. Before-save vs after-save? Say: "Before-save is fast and updates the same record. After-save is for creating or updating other records." Example: Creating a follow-up is after-save.
+
+72. How do you stop a flow creating duplicates? Say: "Use tight entry conditions, run only when the record is updated to meet them, and check if the record exists." Example: Run only when the stage changes to Proposal, not on every edit.
+
+73. How do you test a flow? Say: "Use debug, then try real cases, including ones where it should not fire." Example: Proposal creates one follow-up, another stage creates none, and a bulk update of 10 deals creates 10.
+
+74. Flow or Apex? Say: "Flow first, because it is faster to build and easier to maintain. Apex only for complex logic." Example: A simple follow-up is a Flow. Complicated pricing may need Apex.
+
+75. Report formats? Say: "Tabular is a plain list, summary groups rows, matrix groups by rows and columns, joined shows blocks side by side." Example: Tabular for overdue follow-ups, summary for deals by stage.
+
+76. What is a report type? Say: "It decides which objects and fields a report can use." Example: A custom report type "Opportunities with Follow-Ups".
+
+77. Report vs dashboard? Say: "A report shows detail. A dashboard shows charts from several reports." Example: The Sales Overview dashboard shows pipeline by stage and overdue follow-ups.
+
+78. A report shows the wrong data. What do you check? Say: "Filters, date range, owner scope, report type, and the user's record access." Example: A rep sees fewer deals than the manager because deals are private.
+
+Final: 30-second pitch
+
+"I built a Sales CRM in Salesforce for a small sales team. Enquiries come in as leads and convert into accounts, contacts and deals. Every deal has follow-ups so nothing is forgotten. I added validation rules to keep data clean, formula fields for the real deal value and overdue follow-ups, duplicate rules, and a permission set so only the right reps can use Follow-Ups. I tested the security by logging in as a test user."
+
+Self-check
+[ ] I can say each answer in my own words in about 20 seconds
+[ ] I have an example from my own project for every answer
+[ ] I built Days 13 to 15 in my org before saying those answers as my own experience
