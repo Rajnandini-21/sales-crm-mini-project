@@ -1,99 +1,111 @@
-Day 18: Service Cloud Basics, Cases, Queues, Rules (Notes + Business Scenarios)
+Day 19: Data Quality and Troubleshooting (Notes + Business Scenarios)
 
-Roadmap topic (Day 18): Understand Service Cloud: cases, queues, assignment and escalation rules, and the case status flow.
+Roadmap topic (Day 19): Practise data quality and troubleshooting: required fields, validation errors, duplicate records and access issues.
 
 Part 1: Notes
 The business problem (Sunrise Industrial Supplies)
 
-Meera Kapoor from Kapoor Engineering Works calls: some Industrial Bolts she received are defective. Sales sold the goods, but now Support must fix the problem. The company needs to record the complaint, route it to the right team, and make sure urgent ones are not ignored.
+Bad data costs money. Accounts without phone numbers cannot be called. The same customer saved twice splits the deal history. A rep who "cannot see a record" wastes an hour. An admin must stop bad data at the door and solve access problems quickly.
 
-Sales Cloud vs Service Cloud
-	Sales Cloud	Service Cloud
-Goal	Win new business	Solve customer problems
-Main records	Lead, Opportunity	Case
-Team	Sales reps	Support agents
-Key pieces
-Piece	What it is	Example
-Case	One customer issue or request	Defective Industrial Bolts
-Queue	A shared list of cases a team picks from	Technical Support
-Assignment rule	Sends new cases to a user or queue by criteria	Priority High goes to Technical Support
-Escalation rule	Acts if a case stays open too long	High priority case open 30 minutes, reassign and notify
-Case Status	Where the case is in its life	New, Working, Escalated, Closed
-Case fields I used
+The four areas
+Area	  					Problem it prevents	  				Salesforce tool
 
-Subject, Contact, Account, Origin (Phone), Priority, Status, Description. Origin tells where the case came from (Phone, Email, Web).
+Required fields			Records with missing key data		Required field, page layout, validation rule
+Validation errors		Wrong or incomplete data			Validation rule
+Duplicate records		Same customer saved twice			Matching rule and duplicate rule
+Access issues			User cannot see or change a record	Profile, permission set, role, sharing
 
-Case status flow
 
-New, Working, Escalated, Closed. Closed is a "closed" status, so in Lightning it is often set with the Close Case action rather than the normal edit dropdown.
+Required fields
+Some fields are always required by the system (Account Name on Account).
+Error: "We hit a snag. Review the following fields: Account Name".
+An admin can make a field required on the layout or with a validation rule.
+Validation rule
+A rule that blocks the save when its formula is true.
+Mine: Phone_Number_Required on Account with formula ISBLANK(Phone), message "Please enter Account Phone Number", shown at the Phone field.
+Lesson: validation rules also run on imports, flows and lead conversion. A strict rule can block them.
+Duplicate records
+Salesforce warned: "Similar Records Exist. This record looks like an existing record."
+View Duplicates shows the match. Open This Account opens the existing record.
+Duplicate management uses a matching rule (how to compare) and a duplicate rule (what to do: allow with alert, or block).
+This was already set up on Day 8 (Account Duplicate Check: Allow, Alert, Report).
+Access issues: troubleshooting order
 
-Queue
+When a user says "I cannot see or edit this":
 
-A queue is a group owner. Cases sit in the queue until an agent takes them. A queue needs its Supported Objects set (Case). Owner of a case can be a user or a queue.
-
-Assignment rule
-
-Entries are checked in order. The first match wins. Each entry has criteria and an assignee (user or queue). The rule must be active and be applied when the case is created (through the "Assign using active assignment rules" option or the default setting).
-
-Escalation rule
-
-Entry with criteria, time basis (for example case creation), age over (minutes or hours), business hours setting, and an action (reassign to a user or queue and send a notification). It runs in the background, so the result appears after the time passes.
-
-Part 2: What I did on Day 18
-Created a Case: Defective Industrial Bolts. Contact Meera Kapoor, Account Kapoor Engineering Works, Origin Phone, Priority High, Status New, with a description.
-Created a second Case: Urgent Bolt Replacement.
-Created a Queue: Technical Support (API name Technical_Support), supported object Case. Changed a Case Owner to the queue and checked it.
-Configured a Case Assignment Rule entry: Priority equals High, assign to the Technical Support queue.
-Configured a basic Escalation Rule entry: Priority equals High, ignore business hours, time basis case creation, age over 30 minutes, assign to Technical Support queue, notification template "Support: Escalated Case Notification".
-Updated Case Status: New to Working, then Working to Escalated.
-What was NOT verified (honest status)
-The assignment rule was saved, but the case was assigned to the queue manually. Automatic routing is not confirmed end to end.
-The escalation rule was saved, but timed escalation (after 30 minutes) was not tested.
-Closed status: it exists in the Status picklist setup but was not offered in the Case edit dropdown. Left for later.
-Follow-ups (optional)
-Follow-up	How
-Close a case	Add the Close Case action to the Case page layout (Object Manager, Case, Page Layouts, Case Layout, Mobile and Lightning Actions). Then use Close Case from the record
-Test assignment rule	Create a new High priority case with "Assign using active assignment rules" ticked. Check the owner is the queue
-Test escalation rule	Leave a High priority case open past 30 minutes and check the owner and email
+Object access: does the profile or permission set give Read, Create, Edit, Delete on the object?
+Record access: org-wide default, role hierarchy, sharing rules, manual sharing.
+Field access: field-level security and page layout.
+Login and status: is the user active and not frozen?
+Reproduce: use Login As the user, if allowed.
+What I saw on the Standard User profile (Accounts)
+Permission	Seen
+Read	On
+Create	On
+Edit	On
+Delete	On
+View All Records	Off
+Read, Create, Edit and Delete control what the user can do to records they can see.
+View All Records is a special permission that overrides sharing. It being Off is normal. It does not mean the user cannot see other accounts. Which accounts a user sees depends on the org-wide default, role and sharing rules.
+Object permissions say what the user can do. Sharing says which records.
+Part 2: What I did on Day 19
+Required field test: opened New Account, left Account Name blank, saved. Error on Account Name.
+Validation rule: created Phone_Number_Required on Account, formula ISBLANK(Phone), error at the Phone field. Checked syntax and saved.
+Validation test: New Account "Test Industries" with no phone. Error "Please enter Account Phone Number". Added phone 9876543210 and saved.
+Duplicate test: created another "Test Industries" with the same phone. Got "Similar Records Exist", opened View Duplicates and saw the existing account.
+Access review: checked my user's profile (System Administrator), opened the Standard User profile and read the Account object permissions.
+Quiz: Read, Create, Edit, Delete matched to the right tasks (4 of 4).
+Clean up and caution
+I now have two "Test Industries" accounts if I saved the duplicate. Delete the extra one, or merge.
+My validation rule makes Phone required on every Account, including accounts created during lead conversion and imports. If it blocks practice work, deactivate it after the test (Object Manager, Account, Validation Rules, Edit, untick Active).
+My results
+Test	Expected	What I saw
+Account with no name	Error on Account Name	Error shown
+Account with no phone	Validation error	"Please enter Account Phone Number"
+Account with phone	Saves	Saved
+Same name and phone again	Duplicate warning	"Similar Records Exist", View Duplicates
+Standard User, Account permissions	Read, Create, Edit, Delete on	As seen above
 Part 3: Business scenario questions with answers
 
 Answer pattern: Problem, Solution, Business benefit.
 
-1. A customer calls about defective goods. What do you do in Salesforce? Create a Case with the contact, account, subject, priority and origin. Benefit: the issue is recorded and tracked until it is solved.
+1. Reps save accounts without phone numbers. Fix? Add a validation rule with ISBLANK(Phone) and a clear message at the Phone field. Benefit: every account can be called.
 
-2. Urgent cases are lost among normal ones. Fix? Use Priority, a queue for the support team, and an assignment rule that sends High priority cases to the queue. Benefit: urgent issues reach the right team fast.
+2. What is the difference between a required field and a validation rule? A required field only checks it is filled. A validation rule can check any condition, for example "Phone is required when Type is Customer".
 
-3. What is a queue? A shared owner for records. Team members see the cases and pick them up. Benefit: no case depends on one person being present.
+3. The same customer was saved twice. How do you prevent it? Use a matching rule and a duplicate rule. Set the duplicate rule to alert or block. Benefit: one customer, one history.
 
-4. Queue vs user as owner? A user owns work they are handling. A queue holds unassigned work for a team until someone accepts it.
+4. What does "Similar Records Exist" mean? The duplicate rule found a record that matches. The user can view the duplicates and open the existing record instead of creating a new one.
 
-5. What does an assignment rule do? Routes new cases to a user or queue based on criteria, for example Priority equals High goes to Technical Support.
+5. Alert vs block in a duplicate rule? Alert lets the user continue after a warning. Block stops the save. Use alert first to avoid blocking valid cases.
 
-6. My assignment rule did not assign the case. What do you check? The rule is active, the entry criteria match, the entry order, and that the case was created with assignment rules applied.
+6. A rep says, "I cannot see the Follow-Ups tab." What do you check? Tab visibility and object permissions on the profile or permission set, then that the app includes the tab.
 
-7. What does an escalation rule do? If a case stays open past a set time, it reassigns it and can send a notification. Benefit: no customer is left waiting too long.
+7. A rep cannot see another rep's account. Is it a bug? Not necessarily. With a private org-wide default, reps see only their own records. Access comes from role, sharing rules or manual sharing.
 
-8. Why does escalation not happen immediately? It is time-based and checks in the background, so it acts after the "age over" time passes.
+8. A rep can see an account but cannot edit it. Why? Either no Edit permission on the object, or the record is shared read-only. Check the profile and permission set, then sharing.
 
-9. What is Case Origin? Where the case came from: Phone, Email or Web. It helps the manager see which channel brings problems.
+9. What is View All Records? A permission that lets a user see all records of an object and ignores sharing. Use it carefully.
 
-10. How do you close a case? Use the Close Case action, which is added to the page layout. Closed is a closing status, so it may not be in the normal edit dropdown.
+10. Explain Read, Create, Edit, Delete. Read views records, Create adds new ones, Edit changes them, Delete removes them.
 
-11. Sales and Service both use Salesforce. How does a case connect to the deal? Through the Account and Contact. Support can see the customer's deals, and sales can see open cases before a renewal call.
+11. An import failed on many rows. What do you check? Required fields, validation rules, duplicate rules, and field formats. The error file shows the reason per row.
 
-12. Tell me what you did on Day 18. "I set up a basic service process. I created cases for a customer's defective goods, a Technical Support queue, an assignment rule for High priority cases, and a basic escalation rule. I moved a case from New to Working to Escalated. I tested the manual queue assignment, and I noted that automatic routing and timed escalation still need an end-to-end test."
+12. Tell me how you troubleshoot a user issue. "I check the error message first. Then object permissions, record access, field-level security and whether the user is active. If I can, I log in as the user to reproduce it."
+
+13. Tell me what you did on Day 19. "I tested data quality. I saw the required field error, built a validation rule for Account Phone, tested the duplicate warning, and reviewed Standard User object permissions. I also noted that a strict validation rule can block other processes such as lead conversion."
 
 Part 4: Quick definitions
-Service Cloud: Salesforce for customer support.
-Case: a customer issue or request.
-Queue: a shared owner for a team.
-Assignment rule: sends new cases to the right owner.
-Escalation rule: acts when a case is open too long.
-Case Origin: the channel the case came from.
-Case Status: the case's stage.
+Required field: must be filled before saving.
+Validation rule: blocks the save if its formula is true.
+Duplicate rule: decides what happens when a match is found.
+Matching rule: how Salesforce decides two records are alike.
+Object permission: Read, Create, Edit, Delete on an object.
+View All Records: sees every record and ignores sharing.
+Login As: admin logs in as a user to see what they see.
 Part 5: Self-check
-[ ] I can explain Sales Cloud vs Service Cloud
-[ ] I can explain queue, assignment rule and escalation rule
-[ ] I can say why the Closed status may not show in the dropdown
-[ ] I know which parts I tested and which I did not
-[ ] I can answer scenarios 1 to 12 aloud in my own words
+[ ] I can explain the difference between required field and validation rule
+[ ] I can explain how duplicate management works
+[ ] I can list the steps to troubleshoot an access problem
+[ ] I know View All Records Off does not mean "cannot see other records"
+[ ] I can answer scenarios 1 to 13 aloud in my own words
