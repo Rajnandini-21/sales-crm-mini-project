@@ -1,188 +1,107 @@
-Day 13 -- Salesforce Flow Builder
-Project
-Sales CRM Project
-Objective
-Learn how to create, configure, activate, and debug a Record-Triggered
-Flow in Salesforce. The practical automation populates the Opportunity
-Next Step field when a new Opportunity is created.
-Practical status: The user completed the configuration and
-reported that the new Opportunity showed the expected Next Step value.
-The Debug run also confirmed that the Assignment updated
-$Record.NextStep. Debug was run in rollback mode, so the Debug run
-itself did not save record changes; the separate real-record test
-confirmed the result.
+Day 13: Flow Builder Basics, Screen Flow (Notes + Business Scenarios)
 
-1. What is Salesforce Flow Builder?
-Salesforce Flow Builder is a declarative automation tool. It allows an
-admin to automate business processes without writing code.
-Common Flow Types
-  Flow Type                           Purpose
-  Record-Triggered Flow               Runs when a record is created,
-updated, or deleted, depending on
-configuration.
+Roadmap topic (Day 13): Learn Flow Builder basics. Build a screen flow that collects input and creates a record.
 
-  Screen Flow                         Guides a user through a process
-with screens and inputs.
+Part 1: Notes
+The business problem (Sunrise Industrial Supplies)
 
-  Schedule-Triggered Flow             Runs on a schedule for records
-matching its criteria.
+A rep finishes a call and wants to log a follow-up quickly, without filling a long form or hunting for the right related list. The manager wants every follow-up to be linked to the correct deal. A screen flow gives the rep a short guided form from the deal itself.
 
-  Autolaunched Flow                   Runs without a screen, often when
-invoked by another automation or
-process.
-Platform Event-Triggered Flow       Runs when a platform event message
-is received.
-2. Practical Scenario
-Business requirement: When a Sales Rep creates a new Opportunity,
-automatically populate its Next Step field with:
+What a flow is
 
-Schedule customer follow-up
+Automation built by clicking, not coding. Flow Builder is the tool.
 
-This provides a default follow-up instruction and reduces manual data
-entry.
-3. Create the Record-Triggered Flow
-1. Log in using the Salesforce Admin account.
-2. Open Setup.
-3. Search for Flows in Quick Find.
-4. Open Flows and click New Flow.
-5. Select Record-Triggered Flow.
-6. Click Create.
-Configure Start
-  Setting                  Value
-  Object                   Opportunity
-Trigger the Flow When    A record is created
-Condition Requirements   None -- No Condition Requirements
-Optimize the Flow For    Fast Field Updates
+Flow types (basics)
+Type	Starts when	Example
+Screen flow	A user clicks a button or link	Create Follow-Up form on the deal
+Record-triggered flow	A record is created or updated	Create a Task when a deal is Prospecting (Day 14)
+Scheduled flow	At a set time	Daily reminder of overdue follow-ups
+Autolaunched flow	Called by another flow or Apex	Reusable logic
+Flow building blocks
+Block	Job	In my flow
+Start	Says how the flow begins	Screen Flow
+Screen	Shows fields to the user	Follow-Up Name, Date, Type, Notes
+Create Records	Saves a new record	Creates a Follow-Up
+Resource (variable)	Stores a value	recordId
+Resource (choice set)	Gives a list of choices	typeChoices
+Display Text	Shows a message	"Follow-Up created successfully."
+The recordId variable
 
-Click Done.
-4. Add an Assignment Element
-1. Click the + below the Start element.
-2. Select Assignment.
-3. Configure the Assignment:
-  Setting    Value
-  Label      Set Next Step
-API Name   Set_Next_Step
-Variable   $Record.NextStep (Opportunity: Next Step)
-Operator   Equals
-Value      Schedule customer follow-up
-4. Click Done.
-The Assignment sets the Next Step field on the record currently being
-processed.
-5. Save and Activate
-Save the Flow using:
-  Setting                             Value
-  Flow Label                          Auto Populate Opportunity Next Step
+When a screen flow runs from a record page, Salesforce fills a variable named exactly recordId with the id of the current record. It must be spelled exactly recordId (capital I), type Text, and Available for input. The flow uses it to fill the Opportunity field on the Follow-Up, which is required (Master-Detail).
 
-  Flow API Name                       Auto_Populate_Opportunity_Next_Step
-Description                         Automatically populates Next Step on
-a new Opportunity.
-Click Save, then Activate.
+Flow versions
 
-Important: If you edit an active Flow, save the changes as a new
-version and activate that new version. Confirm that the version you
-intend to test is Active.
-6. Test the Flow with a Real Opportunity
-1. Open the Sales app.
-2. Go to Opportunities.
-3. Click New.
-4. Enter sample details (use a valid close date in your org):
-  Field              Example
-  Opportunity Name   Test Flow Opportunity
-Close Date         31 January 2027
-Stage              Prospecting
-Amount             50000
-5. Save the Opportunity.
-6. Open the saved Opportunity and select Details.
-7. Check the Next Step field.
-Expected Result
-Schedule customer follow-up
+Each save of an active flow is a new version. Only one version is active. To change an active flow, use Save As New Version and Activate it.
 
-Observed practical result: The user confirmed that the Next Step
-field was populated with the expected value on the newly created
-Opportunity.
-7. Debug the Flow
-1. Open the Flow in Flow Builder.
-2. Click Debug.
-3. For a record-triggered Flow, select or provide a triggering
-   Opportunity record when prompted.
-4. Run Debug and inspect the output.
-Debug Output Observed
-  Debug Message                                        Meaning
-  The Opportunity record was created                   Debug simulated a create event.
+Part 2: What I built on Day 13 (and finished in Day 21)
 
-  The triggering record met the start conditions       Start conditions passed.
+Flow: Create Follow-Up (Screen Flow)
 
-  Assignment: Set Next Step                            Assignment element executed.
+Resources
 
-  1 variable was updated                               The Assignment changed one
-variable.
-$Record.NextStep = "Schedule customer follow-up"   The expected field value was
-assigned.
-Important: Rollback Mode
-The Debug output stated that the Flow ran in rollback mode and that
-changes were rolled back.
+recordId: Variable, Text, Available for input
+typeChoices: Picklist Choice Set, Object Follow-Up, Field Type, Data Type Picklist
 
-This means the Debug run verified the Flow's logic, but did not persist
-its changes to the database. To verify the saved result, create a
-separate new Opportunity outside Debug and inspect its Next Step field.
-Debug Without a Triggering Record
-If Debug says:
+Elements, in order
 
-No triggering record was specified, so the flow didn't run.
+Screen "Create Follow-Up": Follow-Up Name (text, required), Follow-Up Date (date, required), Type (picklist using typeChoices), Notes (long text)
+Create Records "Create Follow-Up Record": object Follow-Up, set field values Manually
+Name = Follow-Up Name
+Follow_Up_Date__c = Follow-Up Date
+Type = Type
+Notes = Notes
+Opportunity = {!recordId}
+Screen "Follow-Up Created": Display Text "Follow-Up created successfully."
 
-Select or provide a triggering record in the Debug settings, then run
-Debug again.
-8. Flow Elements -- Quick Reference
-  Element          Purpose
-  Start            Defines when the Flow begins.
-Assignment       Sets or changes variable values.
-Decision         Creates branches based on conditions.
-Get Records      Retrieves Salesforce records.
-Create Records   Creates records.
-Update Records   Updates records.
-Delete Records   Deletes records.
-Loop             Repeats actions over a collection.
-9. Interview Questions and Answers
-Q1. What is Salesforce Flow Builder?
-Answer: Salesforce Flow Builder is a declarative automation tool
-used to automate business processes without writing code.
-Q2. What is a Record-Triggered Flow?
-Answer: A Record-Triggered Flow runs when a Salesforce record is
-created, updated, or deleted, according to its trigger configuration and
-entry conditions.
-Q3. What is an Assignment element?
-Answer: An Assignment element sets or changes the value of one or
-more variables in a Flow.
-Q4. What does $Record represent?
-Answer: $Record represents the record that triggered the
-record-triggered Flow. Its fields can be referenced in the Flow.
-Q5. What is the difference between Fast Field Updates and Actions and Related Records?
-Answer: Fast Field Updates is used for before-save record updates to
-fields on the triggering record. Actions and Related Records is used for
-after-save actions, including creating or updating related records and
-performing other actions.
-Q6. Why can Debug show rollback?
-Answer: Debug can run in rollback mode to test the Flow without
-permanently saving changes made during that Debug run.
-Q7. What did you automate in your Sales CRM Project?
-Answer: I created a Record-Triggered Flow on the Opportunity object.
-When a new Opportunity is created, the Flow assigns
-Schedule customer follow-up to the Next Step field using an Assignment
-element.
-10. Completion Checklist
-- [x] Opened Flow Builder in the Admin account.
-- [x] Created a Record-Triggered Flow.
-- [x] Selected the Opportunity object.
-- [x] Configured the Flow to run when a record is created.
-- [x] Selected Fast Field Updates.
-- [x] Added the Assignment element.
-- [x] Set $Record.NextStep to Schedule customer follow-up.
-- [x] Saved and activated the Flow.
-- [x] Ran Debug with a triggering record.
-- [x] Confirmed the Assignment output in Debug.
-- [x] Tested with a new Opportunity and confirmed the Next Step value.
-11. Key Learning
-A Record-Triggered Flow can automatically update a field on the record
-that triggered it. In this practical, the Opportunity's Next Step field
-was populated automatically when a new Opportunity was created.
-Next
+Then: saved, activated, and added as an Opportunity action (Object Manager, Opportunity, Buttons, Links and Actions, New Action, Type Flow) and placed on the Opportunity page layout.
+
+Problems I hit and fixes
+Problem	Reason	Fix
+Could not type capital I in recordId	Typing issue on keyboard	Copy and paste recordId. It must be exact
+Picklist choice set asked for a Data Type	Choice sets for picklist fields need it	Chose Picklist (not Multi-Select Picklist)
+Create Records showed "From a Record Variable"	That option needs a record variable	Chose Manually to set each field
+Flow was only a Start element	Part 2 was not finished in Day 13	Built the Screen, Create Records, confirmation screen and activated
+My test results
+Test	Expected	What I saw
+Open the Kapoor deal, click Create Follow-Up	Screen shows	Screen showed
+Fill Name, Date, Type, Notes, click Next	Confirmation message	Follow-Up created
+Check Follow-Ups related list	New record on this deal	"Call Meera again" appeared
+Part 3: Business scenario questions with answers
+
+Answer pattern: Problem, Solution, Business benefit.
+
+1. Reps waste time logging follow-ups. How do you speed it up? A screen flow on the deal with four fields. It saves a Follow-Up linked to the deal. Benefit: faster logging and correct links.
+
+2. What is a screen flow? A flow that runs when a user clicks a button, with screens that collect input and then creates or updates records.
+
+3. What is recordId? A variable that Salesforce fills with the id of the record the flow was started from. It must be named exactly recordId and available for input.
+
+4. Why does the flow set the Opportunity field? Opportunity is a Master-Detail field, so it is required. The flow uses recordId so the Follow-Up belongs to the deal the rep is on.
+
+5. What is a choice set? A list of choices for a picklist or radio field. A picklist choice set reads the values from a picklist field, so the screen always matches the field.
+
+6. The flow button does not appear on the deal. Why? The flow is not active, the action was not created, or the action is not on the page layout.
+
+7. How do you change an active flow? Open it, make the change, use Save As New Version and Activate. Only one version is active.
+
+8. Screen flow vs record-triggered flow? A screen flow starts when a user clicks and needs input. A record-triggered flow starts by itself when a record is created or updated.
+
+9. When would you use Apex instead of a flow? For complex logic, very large data volumes or things flows cannot do. Otherwise flow is faster to build and easier to maintain.
+
+10. How do you test a flow? Use Debug in Flow Builder, then test it from the real page as a user and check the records created.
+
+11. Tell me what you did on Day 13. "I built a screen flow that lets a rep log a follow-up from the deal. It has a form screen, a Create Records step and a confirmation. It reads recordId so the follow-up is linked to the right deal, and I added it as a button on the Opportunity page."
+
+Part 4: Quick definitions
+Flow Builder: the no-code automation tool.
+Screen flow: a flow that users run with screens.
+Variable: stores a value in the flow.
+Choice set: a list of choices for a screen field.
+Create Records: saves a new record.
+Version: a saved copy of a flow. One is active.
+Action: a button on a record page that can launch a flow.
+Part 5: Self-check
+[ ] I can explain the parts of my screen flow
+[ ] I can explain why recordId must be spelled exactly
+[ ] I can say how to change an active flow safely
+[ ] I can answer scenarios 1 to 11 aloud in my own words
