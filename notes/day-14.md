@@ -56,11 +56,14 @@ Entry setting: only when a record is updated to meet the condition requirements
 Optimized for actions and related records
 My test results (fill in from your org)
 Test	Expected	What I saw
-New deal, Stage Prospecting	1 Task created	
-New deal, Stage Qualification	No Task	
-Edit Amount on a Prospecting deal	No new Task	
-Change Stage to Prospecting	1 Task	
+New deal, Stage Prospecting	1 Task created	Task "Follow up with customer" created
+New deal, Stage Qualification	No Task	Not confirmed. The separate Next Step flow did fill Next Step on this deal, which is a different flow
+Edit Amount on a Prospecting deal	No new Task	Only one Task, no second one
+Change Stage to Prospecting	1 Task	Not tested yet
 Task owner and Related To	Deal owner, the deal	
+Note: I have two flows on Opportunity
+Auto Populate Opportunity Next Step: before-save, runs when a record is created, with no entry condition. It sets Next Step = "Schedule customer follow-up" on every new deal.
+The Task flow (this day): after-save, Stage = Prospecting, creates a Task. They do different jobs. Two small flows with one purpose each are easier to maintain than one big flow.
 Possible extension
 
 Create my own Follow-Up record (Follow_Up__c) instead of a standard Task, with Follow-Up Date set to today plus 3 days, so the automation uses my custom object.
