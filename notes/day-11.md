@@ -50,14 +50,21 @@ My org shows the older single-page profile layout. Object permissions are in the
 
 Part 2: What I found in my org (fill in from Setup)
 Item	What I found
-Standard User on Opportunity (Read, Create, Edit, Delete)	
-OWD: Account	
-OWD: Contact	
-OWD: Lead	
-OWD: Opportunity	
-Top role in the hierarchy	None created yet (Setup, Roles shows no roles I added)
-My profile	
-My role	Blank. No role hierarchy is set up in my practice org, and a role is optional
+Standard User on Account (Read, Create, Edit, Delete)	Read on, Create on, Edit on, Delete on. View All Records off
+Standard User on Opportunity	Not checked yet
+OWD: Account	Public Read/Write
+OWD: Contact	Controlled by Parent
+OWD: Lead	Public Read/Write/Transfer
+OWD: Opportunity	Public Read/Write
+OWD: Follow-Up	Not listed. Master-Detail child, so access follows the parent Opportunity
+Top role in the hierarchy	CEO
+Roles under CEO	CFO, COO, SVP Customer Service and Support, SVP Human Resources, SVP Sales and Marketing (with VPs, directors and sales teams below)
+My profile	System Administrator
+My role	Blank. The org has Salesforce's sample role hierarchy, but no role is assigned to my user. A role is optional
+What this means for my CRM
+With Public Read/Write on Account, Lead and Opportunity, any rep can see and edit any of these records. The role hierarchy does not limit visibility here.
+In a real company I would set Account and Opportunity to Private and let managers see the team's records through the role hierarchy.
+The Follow-Up object does not appear in the OWD list because a Master-Detail child follows its parent.
 Part 3: Business scenario questions with answers
 
 Answer pattern: Problem, Solution, Business benefit.
