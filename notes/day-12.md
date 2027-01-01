@@ -1,157 +1,92 @@
-Day 12 -- Salesforce Security & Permission Sets
-Project: Sales CRM
-Role: Salesforce Administrator
-Status: Completed
-Objective
-Understand how Salesforce controls user access using Profiles,
-Permission Sets, Object Permissions, and Field-Level Security (FLS).
-Test the Sales CRM application from a Sales Representative's
-perspective.
-1. Concepts Learned
-  Concept                             Description
-  Profile                             Defines a user's baseline
-permissions and access.
+Day 12: Permission Set, Test User and Field-Level Security (Notes + Business Scenarios)
 
-  Permission Set                      Grants additional permissions
-without changing the user's
-profile.
+Roadmap topic (Day 12): Create a permission set, assign it to a test user, and check field-level security. Test what the user can and cannot do.
 
-  Object Permissions                  Control Create, Read, Edit, and
-Delete access to an object.
+Part 1: Notes
+The business problem (Sunrise Industrial Supplies)
 
-  Field-Level Security (FLS)          Controls whether users can view or
-edit specific fields.
+A new sales rep, Test Rep, joins. Reps should log their customer follow-ups, but they must not be able to delete them. An admin must give exactly that access, no more. This is the "least privilege" idea: give only the access a person needs.
 
-  User Management                     Allows administrators to create and
-manage users.
-Login as User                       Helps an administrator test the
-application as another user.
-2. Practical Implementation in Sales CRM
-Step 1: Created a Test Rep User
-Created a separate Salesforce user to test the application as a Sales
-Representative.
+Profile vs permission set
+	Profile	Permission set
+How many per user	One	Many
+What it does	The base access for the user	Adds extra access on top
+Can it take access away?	Sets the base	No, it only adds
+Example	Standard User (base)	Sales Rep Access (adds Follow-Up access)
 
-  Field          Value
-  First Name     Test
-Last Name      Rep
-Alias          trep
-User License   Salesforce
-Profile        Standard User
-Step 2: Enabled Administrator Login Access
-Navigation:
+Rule: keep the profile small and give extra access through permission sets.
 
-Setup → Login Access Policies
+What a permission set can give
+Object permissions: Read, Create, Edit, Delete (and View All, Modify All)
+Field permissions: Read and Edit per field
+Tab visibility: Available or hidden
+App access, system permissions, Apex and other access
+Field-level security (FLS)
 
-Enabled:
+Controls whether a user can see or edit a field, even if they can open the object. For a user to see a field, it needs to be allowed by FLS and be on the page layout.
 
-Administrators Can Log in as Any User
+Test user and Login As
 
-This allowed the administrator to log in as Test Rep and verify the
-user's application access.
-Step 3: Tested Access Before Assigning the Permission Set
-Logged in as Test Rep and opened:
+A test user lets the admin check what a rep really sees. The admin uses Login As to see the org through the user's eyes. Login As needs the setting Login Access Policies: Administrators Can Log in as Any User. An admin banner shows while logged in as another user.
 
-App Launcher → Sales CRM
+Part 2: What I built on Day 12
+Test user: Test Rep, profile Standard User.
+Permission set: Sales Rep Access, with
+Follow-Up object: Read, Create, Edit (no Delete)
+Follow-Ups tab: Available
+Field permissions on Follow-Up fields
+Opportunity field: Deal Priority
+Login as Test Rep to test (after enabling Login Access Policies for admins).
+Problems I hit and how I fixed them
+Problem	Reason	Fix
+Test Rep not in the Users list	User was never saved	Created the user again and saved
+No Login button on the user	Admin login is off	Setup, Login Access Policies, enable "Administrators Can Log in as Any User"
+Not sure if I was logged in as admin or Test Rep	No obvious sign	Look for the banner at the top showing the logged-in user
+My test results (as Test Rep)
+Test	Expected	What I saw
+Follow-Ups tab before the permission set	Missing	Missing
+Follow-Ups tab after assigning it	Visible	Visible
+Create a Follow-Up	Works	Created
+Delete a Follow-Up	Not allowed	Menu showed only Edit and Edit Label, no Delete
 
-Observed result:
-- Leads -- Available
-- Accounts -- Available
-- Contacts -- Available
-- Opportunities -- Available
-- Follow-Ups -- Not visible
-This established the baseline access before assigning the additional
-permission set.
-Step 4: Assigned the Permission Set
-Navigation:
+Conclusion: the permission set gave exactly what was intended: see the tab, create and edit, but not delete.
 
-Setup → Permission Sets → Sales Rep Access
+Part 3: Business scenario questions with answers
 
-Procedure:
-1. Click Manage Assignments.
-2. Click Add Assignments.
-3. Select Test Rep.
-4. Click Next.
-5. Click Assign.
-6. Click Done.
-Step 5: Tested Access After Assigning the Permission Set
-Logged in again as Test Rep and opened Sales CRM.
+Answer pattern: Problem, Solution, Business benefit.
 
-Observed result:
-- The Follow-Ups tab became visible.
-- Opened an Opportunity record.
-- Opened the Related tab.
-- Located the Follow-Ups related list.
-- Created a new Follow-Up successfully.
-Step 6: Checked the Delete Action
-Opened the newly created Follow-Up and checked its available actions.
+1. A rep needs to log follow-ups but must not delete them. How? Create a permission set with Read, Create and Edit on Follow-Up and no Delete. Assign it to the rep. Benefit: reps can do their work, and history cannot be removed by mistake.
 
-Observed result: The available actions included Edit and Edit
-Label. The Delete action was not available.
+2. Why a permission set and not a new profile? A user has only one profile. A permission set adds access to one user or a group without cloning profiles. Benefit: easier to maintain.
 
-This was consistent with the intended restriction that the Test Rep user
-should not have Delete access. The practical test confirmed that the
-Delete action was not offered in that interface.
-3. Final Practical Results
-  Test                                   Result
-  Follow-Ups tab before Permission Set   Not visible
-Follow-Ups tab after Permission Set    Visible
-Create Follow-Up                       Successful
-Edit action                            Available
-Delete action                          Not available
-4. Business Scenario -- Sales CRM Project
-The Sales CRM project has different user roles, including:
-- Salesforce Administrator
-- Sales Manager
-- Sales Representative
-The administrator configures the application and manages user
-permissions. Sales Representatives need access to create and update
-Follow-Ups, while Delete access should be restricted.
+3. A rep cannot see the Follow-Ups tab. What do you check? Tab visibility and object Read permission in the profile or permission set, and whether the app includes the tab.
 
-In this practical, the Sales Rep Access Permission Set was assigned
-to Test Rep. The user could then see the Follow-Ups tab and create a
-Follow-Up, while the Delete action was not available.
-5. Interview Questions and Answers
-Q1. What is a Profile in Salesforce?
-A Profile defines a user's baseline permissions and access in
-Salesforce.
-Q2. What is a Permission Set?
-A Permission Set grants additional permissions to users without changing
-their profile.
-Q3. What is the difference between a Profile and a Permission Set?
-A Profile provides baseline access, while a Permission Set extends a
-user's access.
-Q4. Why did you create a Test Rep user?
-To test the Sales CRM application from a Sales Representative's
-perspective and verify the permissions assigned to that user.
-Q5. Why do we use Login as User?
-An administrator can use it to check the application from another user's
-perspective and verify the user's access.
-Q6. What is Field-Level Security?
-Field-Level Security controls whether users can view or edit particular
-fields.
-Q7. Can a user have multiple Permission Sets?
-Yes. A user can have multiple Permission Sets assigned.
-6. Interview Explanation of This Practical
-In my Salesforce Sales CRM project, I created a Test Rep user with a
-Standard User profile. I created a Permission Set called Sales Rep
-Access and assigned it to Test Rep.
+4. Can a permission set take access away? No. It only adds access. To remove access, change the profile or remove the permission set from the user.
 
-Before assigning the Permission Set, the Follow-Ups tab was not
-visible to the user. After assigning it, the Follow-Ups tab became
-visible.
+5. What is field-level security? It controls which fields a user can see or edit. Benefit: sensitive fields, like discount or cost, stay hidden from reps.
 
-I tested the creation of a Follow-Up successfully and checked that the
-Delete action was not available.
+6. A field is visible to me but not to the rep. Why? FLS may not allow it for the rep's profile or permission sets, or the field is not on the page layout they use.
 
-This practical helped me understand how Profiles and Permission Sets
-control user access in Salesforce.
+7. How do you test what a user sees without knowing their password? Use Login As from the user record. It needs "Administrators Can Log in as Any User" turned on.
 
-7. Day 12 Completion Checklist
-- [x] Created Test Rep user.
-- [x] Enabled administrator login access.
-- [x] Tested application access before assigning the Permission Set.
-- [x] Assigned Sales Rep Access to Test Rep.
-- [x] Tested Follow-Ups tab visibility after assignment.
-- [x] Created a Follow-Up successfully.
-- [x] Checked the available actions and confirmed Delete was not
-  offered.
+8. What is least privilege? Give users only the access needed for their job. Benefit: fewer mistakes and better data safety.
+
+9. How do you know you are logged in as the test user? An admin banner appears at the top of the screen. Log out from the banner to return to your own login.
+
+10. Several reps need the same access. How? Assign the same permission set to all of them. If there are many permission sets, group them in a permission set group.
+
+11. Tell me what you did on Day 12. "I created a test rep and a permission set, Sales Rep Access, that let reps read, create and edit follow-ups but not delete them. I logged in as the test rep and confirmed the tab was missing before the permission set, visible after, creation worked and delete was not offered."
+
+Part 4: Quick definitions
+Profile: the base access for a user, one per user.
+Permission set: extra access added to a user, many allowed.
+Field-level security: who can see or edit each field.
+Least privilege: give only the access needed.
+Login As: admin views the org as another user.
+Tab visibility: whether a tab shows for a user.
+Part 5: Self-check
+[ ] I can explain profile vs permission set in one minute
+[ ] I can explain why the user needed the permission set for the tab
+[ ] I can explain how FLS and page layout work together
+[ ] I can test as another user with Login As
+[ ] I can answer scenarios 1 to 11 aloud in my own words
